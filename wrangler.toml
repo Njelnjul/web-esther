@@ -1,11 +1,11 @@
-name = "esther-studio"
+name = "web-esther"
 main = "worker.js"
 compatibility_date = "2026-11-01"
 
 [assets]
 directory = "./public"
 binding = "ASSETS"
-run_worker_first = ["/api/*", "/auth/*", "/oauth2/*", "/media/*", "/admin-media/*", "/admin*", "/clients*"]
+run_worker_first = ["/api/*", "/auth/*", "/oauth2/*", "/media/*", "/admin-media/*", "/admin", "/admin/", "/clients", "/clients/"]
 
 [[d1_databases]]
 binding = "DB"
