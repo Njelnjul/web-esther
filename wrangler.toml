@@ -1,6 +1,11 @@
 name = "web-esther"
 main = "worker.js"
 compatibility_date = "2026-11-01"
+keep_vars = true
+
+[vars]
+GOOGLE_CLIENT_ID = "332174971697-n45je0e9gee77l6vhjrejofpctt19kip.apps.googleusercontent.com"
+GOOGLE_PROJECT_NUMBER = "332174971697"
 
 [assets]
 directory = "./public"

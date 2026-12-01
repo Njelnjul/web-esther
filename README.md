@@ -15,10 +15,7 @@ The site is designed for Cloudflare Workers and D1. GitHub stores the source cod
 1. In Cloudflare, create a D1 database named `esther-studio`. In the database console, run the SQL in `migrations/0001_init.sql`.
 2. Copy the database UUID into `database_id` in `wrangler.toml` in place of `REPLACE_AFTER_CREATING_D1`.
 3. In Cloudflare Workers & Pages, create a Worker from the `Njelnjul/web-esther` GitHub repository. Use `npx wrangler deploy` as the deploy command and the repository root as the working directory.
-4. Add these Worker variables in **Settings → Variables and Secrets**:
-   - `GOOGLE_CLIENT_ID` — the OAuth web client ID
-   - `GOOGLE_PROJECT_NUMBER` — the Google Cloud project number
-   - `GOOGLE_PICKER_API_KEY` — the restricted Picker API key
+4. `GOOGLE_CLIENT_ID` and `GOOGLE_PROJECT_NUMBER` are non-secret values declared in `wrangler.toml`. Add `GOOGLE_PICKER_API_KEY` in **Settings → Variables and Secrets** as a secret, restricted to the Worker URL and Google Picker API.
 5. Add these as **secrets** (not plain variables):
    - `GOOGLE_CLIENT_SECRET` — OAuth web client secret
    - `ADMIN_PASSWORD` — a new, unique admin password
