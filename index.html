@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Esther — photographer capturing weddings, portraits, and the in-between moments.">
+  <title>Esther — Photographer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f5f3ee;
+      --white: #fffefa;
+      --ink: #292a25;
+      --muted: #7e7e73;
+      --line: #deddd5;
+      --green: #354b3b;
+      --green-soft: #e8ebe4;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", sans-serif;
+      --gutter: clamp(22px, 6.8vw, 104px);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    body.locked { overflow: hidden; }
+    button, a { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #718c71; outline-offset: 4px; }
+    .topbar { height: 84px; padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(41,42,37,.08); }
+    .brand { display: flex; align-items: center; gap: 12px; letter-spacing: .04em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--green); border-radius: 50%; color: var(--green); font: 18px var(--serif); }
+    .brand-name { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+    .nav { display: flex; align-items: center; gap: clamp(24px, 4vw, 58px); }
+    .nav a { font-size: 10px; letter-spacing: .17em; text-transform: uppercase; color: #696a62; transition: color .2s; }
+    .nav a:hover, .nav a.active { color: var(--ink); }
+    .nav .contact-link { border: 1px solid #a9aaa1; padding: 12px 18px; color: var(--ink); transition: background .2s,color .2s; }
+    .nav .contact-link:hover { background: var(--green); color: white; }
+    .menu-toggle { display: none; border: 0; background: none; font-size: 22px; cursor: pointer; }
+    .hero { position: relative; min-height: 690px; height: min(780px, calc(100vh - 84px)); max-height: 860px; overflow: hidden; display: grid; place-items: center; text-align: center; color: white; background: #48483e; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(21,24,19,.18),rgba(21,24,19,.10) 42%,rgba(21,24,19,.52)), url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2200&q=88") center 48% / cover; transform: scale(1.01); }
+    .hero-content { position: relative; z-index: 1; padding: 28px; margin-top: 15px; }
+    .eyebrow { font-size: 9px; letter-spacing: .24em; text-transform: uppercase; }
+    .hero h1 { max-width: 850px; margin: 23px auto 18px; font: 500 clamp(54px, 8.5vw, 112px)/.98 var(--serif); letter-spacing: -.045em; }
+    .hero h1 em { font-weight: 500; }
+    .hero p { margin: 0 auto; color: rgba(255,255,255,.83); font-size: 13px; letter-spacing: .035em; }
+    .hero-actions { margin-top: 36px; display: flex; justify-content: center; gap: 12px; }
+    .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 21px; border: 1px solid transparent; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; cursor: pointer; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-light { color: var(--ink); background: var(--white); }
+    .button-outline { color: white; border-color: rgba(255,255,255,.7); background: transparent; }
+    .hero-note { position: absolute; z-index: 1; bottom: 28px; left: var(--gutter); color: rgba(255,255,255,.78); font-size: 9px; letter-spacing: .17em; text-transform: uppercase; }
+    .hero-index { position: absolute; z-index: 1; bottom: 28px; right: var(--gutter); color: rgba(255,255,255,.78); font-size: 9px; letter-spacing: .17em; }
+    .intro { padding: 116px var(--gutter) 108px; display: grid; grid-template-columns: 1fr minmax(300px, 490px) 1fr; align-items: center; gap: 36px; }
+    .intro-side { color: var(--muted); font-size: 10px; line-height: 1.7; letter-spacing: .12em; text-transform: uppercase; }
+    .intro-side:last-child { text-align: right; }
+    .intro-copy { text-align: center; }
+    .intro-copy h2 { margin: 16px 0 17px; font: 500 clamp(34px, 4vw, 50px)/1.12 var(--serif); letter-spacing: -.025em; }
+    .intro-copy p { max-width: 450px; margin: 0 auto; color: #6f7068; font-size: 12px; line-height: 1.9; }
+    .about { padding: 96px var(--gutter); color: #f3f1e9; background: var(--green); display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 9%; }
+    .about-image { width: 100%; aspect-ratio: 1.05; object-fit: cover; }
+    .about-copy { max-width: 480px; padding: 20px 0; }
+    .about-copy .section-kicker { color: #c3cabd; }
+    .about-copy h2 { margin: 20px 0 22px; font: 500 clamp(42px, 5vw, 68px)/1.03 var(--serif); letter-spacing: -.04em; }
+    .about-copy h2 em { color: #d9ddcf; }
+    .about-copy p { max-width: 410px; margin: 0 0 26px; color: #d2d6cc; font-size: 12px; line-height: 1.95; }
+    .about-copy .text-link { display: inline-block; color: white; border-color: #9ba897; }
+    .contact { padding: 115px var(--gutter) 95px; text-align: center; }
+    .contact h2 { max-width: 710px; margin: 18px auto 18px; font: 500 clamp(42px, 6vw, 75px)/1.02 var(--serif); letter-spacing: -.04em; }
+    .contact p { margin: 0 auto 26px; color: var(--muted); font-size: 12px; }
+    .button-green { color: white; background: var(--green); }
+    .footer { padding: 24px var(--gutter); border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 9px; letter-spacing: .11em; text-transform: uppercase; }
+
+    @media (max-width: 760px) {
+      .topbar { height: 70px; }
+      .menu-toggle { display: block; }
+      .nav { position: absolute; z-index: 10; top: 70px; left: 0; right: 0; padding: 18px var(--gutter) 22px; display: none; align-items: stretch; gap: 0; flex-direction: column; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav.open { display: flex; }
+      .nav a { padding: 14px 0; }
+      .nav .contact-link { margin-top: 8px; text-align: center; }
+      .hero { min-height: 610px; height: calc(88vh - 70px); }
+      .hero h1 { font-size: clamp(52px, 13vw, 84px); }
+      .hero p { max-width: 290px; line-height: 1.7; }
+      .intro { padding-top: 77px; padding-bottom: 75px; grid-template-columns: 1fr; gap: 20px; }
+      .intro-side { display: none; }
+      .about { padding-top: 70px; padding-bottom: 70px; grid-template-columns: 1fr; gap: 28px; }
+      .about-image { max-height: 400px; aspect-ratio: 1.2; }
+      .about-copy { padding: 0; }
+      .contact { padding-top: 85px; padding-bottom: 72px; }
+      .footer { gap: 16px; flex-wrap: wrap; }
+    }
+    @media (max-width: 390px) {
+      .hero-actions { gap: 8px; }
+      .button { padding: 0 14px; font-size: 9px; }
+      .section-heading { align-items: start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Esther, home"><span class="brand-mark">E</span><span class="brand-name">Esther Studio</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+      <a class="active" href="#home">Home</a><a href="clients.html">Clients</a><a class="contact-link" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">Photographer · Bali &amp; everywhere</span>
+        <h1>For the moments<br>that feel like <em>you.</em></h1>
+        <p>Honest photographs, thoughtful stories, and all the lovely in-between.</p>
+        <div class="hero-actions"><a class="button button-light" href="clients.html">Explore clients <span aria-hidden="true">↗</span></a><a class="button button-outline" href="#contact">Let’s talk</a></div>
+      </div>
+      <span class="hero-note">Wedding · Portrait · Life</span><span class="hero-index">01 — 04</span>
+    </section>
+
+    <section class="intro" aria-label="Introduction">
+      <div class="intro-side">Light-led<br>people-first<br>always personal</div>
+      <div class="intro-copy"><span class="section-kicker">A little about the way I see</span><h2>Real connection,<br>beautifully remembered.</h2><p>I’m Esther, a photographer drawn to the warmth of people and the small moments that make a story yours. I’ll keep things easy, make space for the real stuff, and give you photographs that feel like being there again.</p></div>
+      <div class="intro-side">Based in Bali<br>Available worldwide</div>
+    </section>
+
+    <section class="about" id="about">
+      <img class="about-image" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=85" alt="Portrait in soft afternoon light" loading="lazy">
+      <div class="about-copy"><span class="section-kicker">Behind the camera</span><h2>Here for the real,<br>the <em>beautifully</em><br>unplanned.</h2><p>Every session starts with getting to know you. No stiff posing, no pressure to be anything but yourself. Just gentle direction when you need it, and room for the moments you didn’t plan.</p><a class="text-link" href="#contact">More about Esther&nbsp; ↗</a></div>
+    </section>
+
+    <section class="contact" id="contact"><span class="section-kicker">Have a date in mind?</span><h2>Let’s make something<br>you’ll keep forever.</h2><p>Tell me a little about what you’re dreaming up. I’d love to hear it.</p><a class="button button-green" href="mailto:hello@estherstudio.com?subject=Let%E2%80%99s%20make%20something">Get in touch&nbsp; ↗</a></section>
+  </main>
+
+  <footer class="footer"><span>© <span id="year"></span> Esther Studio</span><span>Made slowly, with love</span><a href="#home">Back to top ↑</a></footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuToggle = document.getElementById('menuToggle');
+    menuToggle.addEventListener('click', () => { const nav = document.getElementById('nav'); const open = nav.classList.toggle('open'); menuToggle.setAttribute('aria-expanded', String(open)); });
+    document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', () => { document.getElementById('nav').classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); }));
+  </script>
+</body>
+</html>
