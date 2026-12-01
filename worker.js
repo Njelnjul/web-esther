@@ -183,6 +183,7 @@ export default {
     try {
       const url = new URL(request.url);
       if (url.pathname.startsWith('/api/') || url.pathname === '/auth/google' || url.pathname === '/oauth2/callback' || url.pathname.startsWith('/media/') || url.pathname.startsWith('/admin-media/')) return await handleApi(request, env);
+      if (url.pathname === '/admin.html') return env.ASSETS.fetch(request);
       if (url.pathname === '/admin' || url.pathname === '/admin/') return Response.redirect(`${url.origin}/admin.html`, 302);
       if (url.pathname === '/clients' || url.pathname === '/clients/') return Response.redirect(`${url.origin}/clients.html`, 302);
       return env.ASSETS.fetch(request);
