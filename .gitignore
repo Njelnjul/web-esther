@@ -5,3 +5,11 @@
 node_modules/
 .DS_Store
 ._*
+/server.js
+/Jalankan Esther Studio.command
+/SETUP.md
+/index.html
+/clients.html
+/admin.html
+/Website Ester.pdf
+/.env.example
