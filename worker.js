@@ -99,7 +99,7 @@ async function bodyJson(request) {
   if (length > 100_000) throw new Error('Request terlalu besar.');
   return request.json();
 }
-function cookieHeaders(value, maxAge) { return { 'set-cookie': `esther_admin=${value}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${maxAge}` }; }
+function cookieHeaders(value, maxAge) { return { 'set-cookie': `esther_admin=${value}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${maxAge}` }; }
 async function handleApi(request, env) {
   const url = new URL(request.url), path = url.pathname;
   if (request.method === 'GET' && path === '/api/config') return json({ clientId: env.GOOGLE_CLIENT_ID || '', apiKey: env.GOOGLE_PICKER_API_KEY || '', projectNumber: env.GOOGLE_PROJECT_NUMBER || '' });
