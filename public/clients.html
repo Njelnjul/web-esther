@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>Clients — Esther Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f5f3ee;--white:#fffefa;--ink:#292a25;--muted:#7e7e73;--line:#deddd5;--green:#354b3b;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",sans-serif;--gutter:clamp(22px,6.8vw,104px)}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,a{font:inherit}.topbar{height:84px;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(41,42,37,.08)}.brand{display:flex;align-items:center;gap:12px;letter-spacing:.04em}.brand-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--green);border-radius:50%;color:var(--green);font:18px var(--serif)}.brand-name{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}.nav{display:flex;align-items:center;gap:clamp(24px,4vw,58px)}.nav a{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:#696a62}.nav a:hover,.nav a.active{color:var(--ink)}.nav .contact-link{border:1px solid #a9aaa1;padding:12px 18px;color:var(--ink)}
+    .page-hero{padding:112px var(--gutter) 51px;text-align:center}.eyebrow{font-size:9px;color:var(--muted);letter-spacing:.23em;text-transform:uppercase}.page-hero h1{margin:18px auto 17px;font:500 clamp(50px,8vw,91px)/1 var(--serif);letter-spacing:-.045em}.page-hero p{max-width:510px;margin:0 auto;color:#72736b;font-size:12px;line-height:1.9}.rule{width:48px;height:1px;margin:34px auto 0;background:#a8aa9e}
+    .client-area{width:min(1050px,calc(100% - 2 * var(--gutter)));margin:0 auto 130px}.gallery-empty{padding:34px 24px;background:var(--white);border:1px solid #e8e6df;text-align:center}.lock-mark{width:47px;height:47px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;background:#edf0e9;color:var(--green);font-size:19px}.gallery-empty h2{margin:0 0 10px;font:500 29px var(--serif)}.gallery-empty p{max-width:470px;margin:0 auto;color:var(--muted);font-size:11px;line-height:1.8}.client-gallery{margin-bottom:25px;padding:22px;background:var(--white);border:1px solid #e8e6df}.client-gallery-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}.client-gallery-head h2{margin:0;font:500 27px var(--serif)}.client-gallery-head span{color:var(--muted);font-size:9px;letter-spacing:.1em;text-transform:uppercase}.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.photo-grid img{display:block;width:100%;aspect-ratio:1.25;object-fit:cover;background:#efeee8}.photo-grid img:first-child{grid-row:span 2;aspect-ratio:auto;height:100%}.footer{padding:24px var(--gutter);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:9px;letter-spacing:.11em;text-transform:uppercase}
+    @media(max-width:650px){.topbar{height:70px}.nav{gap:14px}.nav a{font-size:8px}.nav .contact-link{padding:10px}.brand-name{font-size:10px}.page-hero{padding-top:83px}.client-area{margin-bottom:85px}.client-gallery{padding:14px}.client-gallery-head{align-items:start;flex-direction:column;gap:6px}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.photo-grid img:first-child{grid-row:auto;aspect-ratio:1.2;height:auto}.footer{gap:12px;flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">E</span><span class="brand-name">Esther Studio</span></a><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="clients.html" aria-current="page">Clients</a><a class="contact-link" href="index.html#contact">Contact</a></nav></header>
+  <main>
+    <section class="page-hero"><span class="eyebrow">A little place for your photographs</span><h1>Client galleries</h1><p>Your photographs, collected in one quiet place. Each gallery is shared privately so your moments stay yours.</p><div class="rule"></div></section>
+    <section class="client-area" id="clientGalleries" aria-live="polite"><div class="gallery-empty"><div class="lock-mark" aria-hidden="true">⌑</div><h2>Selected client stories</h2><p>Esther’s favorite photographs and collaborations, shared with care.</p></div></section>
+  </main>
+  <footer class="footer"><span>© <span id="year"></span> Esther Studio</span><a href="index.html">Back to home ↑</a></footer>
+  <script>
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const galleryRoot=document.getElementById('clientGalleries');
+    function escapeText(value){const node=document.createElement('span');node.textContent=value;return node.innerHTML}
+    fetch('/api/clients').then(response=>response.ok?response.json():Promise.reject()).then(albums=>{
+      if(!albums.length)return;
+      galleryRoot.innerHTML=albums.map(album=>`<article class="client-gallery"><div class="client-gallery-head"><h2>${escapeText(album.name)}</h2><span>${album.photos.length} photographs</span></div><div class="photo-grid">${album.photos.map(photo=>`<img src="${photo.url}" alt="${escapeText(photo.name)}" loading="lazy">`).join('')}</div></article>`).join('');
+    }).catch(()=>{});
+  </script>
+</body>
+</html>

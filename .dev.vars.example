@@ -1,0 +1,7 @@
+# Copy values into Cloudflare Worker secrets/variables. Never commit real secrets.
+ADMIN_PASSWORD=replace-with-a-strong-unique-password
+GOOGLE_CLIENT_ID=your-google-oauth-client-id
+GOOGLE_CLIENT_SECRET=your-google-oauth-client-secret
+GOOGLE_PICKER_API_KEY=your-picker-api-key
+GOOGLE_PROJECT_NUMBER=your-google-cloud-project-number
+TOKEN_ENCRYPTION_KEY=base64-encoded-32-byte-random-key
