@@ -5,6 +5,7 @@ compatibility_date = "2026-11-01"
 [assets]
 directory = "./public"
 binding = "ASSETS"
+html_handling = "none"
 run_worker_first = ["/api/*", "/auth/*", "/oauth2/*", "/media/*", "/admin-media/*", "/admin", "/admin/", "/admin.html", "/clients", "/clients/"]
 
 [[d1_databases]]
